@@ -14,66 +14,63 @@ import { NgStyle } from "@angular/common";
     ]
 })
 export class WorkOrdersGridComponent {
-
-  // Signals for state
-  workCenters = signal<WorkCenterDocument[]>([
+  readonly workCenters: WorkCenterDocument[] = [
     { 
-        docId: 'wc1',
-        docType: 'workCenter',
-        data: {
-            name: 'Assembly Line A'
-        }
+      docId: 'wc1',
+      docType: 'workCenter',
+      data: {
+          name: 'Assembly Line A'
+      }
     },
     { 
-        docId: 'wc2', 
-        docType: 'workCenter', 
-        data: { 
-            name: 'CNC Machining' 
-        } 
+      docId: 'wc2', 
+      docType: 'workCenter', 
+      data: { 
+          name: 'CNC Machining' 
+      } 
     }
-  ]);
+  ];
 
-  workOrders = signal<WorkOrderDocument[]>([
+  readonly workOrders: WorkOrderDocument[] = [
     { 
-        docId: '1',
-        docType: 'workOrder',
-        data: {
-            name: 'WO-101',
-            workCenterId: 'wc1',
-            status: 'in-progress',
-            startDate: new Date(2024, 0, 5).toISOString(), 
-            endDate: new Date(2024, 0, 15).toISOString()
-        }
+      docId: '1',
+      docType: 'workOrder',
+      data: {
+          name: 'WO-101',
+          workCenterId: 'wc1',
+          status: 'in-progress',
+          startDate: new Date(2026, 0, 5).toISOString(), 
+          endDate: new Date(2026, 0, 15).toISOString()
+      }
     },
     { 
-        docId: '2', 
-        docType: 'workOrder',
-        data: { 
-            name: 'WO-102', 
-            workCenterId: 'wc2',
-            status: 'open',
-            startDate: new Date(2024, 0, 20).toISOString(), 
-            endDate: new Date(2024, 1, 10).toISOString()
-        }
+      docId: '2', 
+      docType: 'workOrder',
+      data: { 
+          name: 'WO-102', 
+          workCenterId: 'wc2',
+          status: 'open',
+          startDate: new Date(2026, 0, 20).toISOString(), 
+          endDate: new Date(2026, 1, 10).toISOString()
+      }
     }
-  ]);
+  ];
 
-  startDate = signal(startOfMonth(new Date(2024, 0, 1)));
-  pixelsPerDay = 30; // Adjust for zoom level
+  readonly pixelsPerDay = 30; // Adjust for zoom level
 
   // Generate the month headers
-  months = computed(() => {
-    return Array.from({ length: 6 }).map((_, i) => {
-      const date = addMonths(this.startDate(), i);
+  monthHeaders = computed(() => {
+    return Array.from({ length: 8 }).map((_, i) => {
+      const currentMonth: Date = addMonths(this.startingDate, i);
       return {
-        name: format(date, 'MMMM yyyy'),
-        days: differenceInDays(endOfMonth(date), startOfMonth(date)) + 1
+        name: format(currentMonth, 'MMMM yyyy'),
+        days: differenceInDays(endOfMonth(currentMonth), startOfMonth(currentMonth)) + 1
       };
     });
   });
 
   calculatePosition(order: WorkOrderDocument) {
-    const startOffset = differenceInDays(order.data.startDate, this.startDate());
+    const startOffset = differenceInDays(order.data.startDate, this.startingDate);
     const duration = differenceInDays(order.data.endDate, order.data.startDate);
 
     return {
@@ -81,4 +78,7 @@ export class WorkOrdersGridComponent {
       'width': `${duration * this.pixelsPerDay}px`
     };
   }
+
+  private readonly startingDate: Date = addMonths(startOfMonth(new Date()), -1);
+  
 }
