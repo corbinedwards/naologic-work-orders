@@ -1,0 +1,58 @@
+.timeline-container {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  height: 500px;
+  border: 1px solid #ccc;
+
+  .left-panel {
+    background: #f4f4f4;
+    border-right: 2px solid #ddd;
+    z-index: 2;
+    
+    .header-cell, .work-center-row {
+      height: 50px;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+    }
+  }
+
+  .right-panel {
+    overflow-x: auto;
+    position: relative;
+
+    .timeline-header {
+      display: flex;
+      height: 50px;
+      background: #eee;
+      
+      .month-column {
+        flex-shrink: 0;
+        border-right: 1px solid #ccc;
+        text-align: center;
+        line-height: 50px;
+      }
+    }
+
+    .work-area-row {
+      position: relative;
+      height: 50px;
+      border-bottom: 1px solid #eee;
+      width: max-content; // Ensures row extends to full width of timeline
+
+      .work-order-block {
+        position: absolute;
+        top: 5px;
+        height: 40px;
+        background: #3b82f6;
+        color: white;
+        border-radius: 4px;
+        padding: 5px;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        z-index: 1;
+      }
+    }
+  }
+}

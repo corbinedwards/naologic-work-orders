@@ -1,0 +1,34 @@
+<div class="timeline-container">
+  <div class="left-panel">
+    <div class="header-cell">Work Center</div>
+    @for (center of workCenters(); track center.docId) {
+      <div class="work-center-row">{{ center.data.name }}</div>
+    }
+  </div>
+
+  <div class="right-panel">
+    <div class="timeline-header">
+      @for (month of months(); track month.name) {
+        <div class="month-column" [style.width.px]="month.days * pixelsPerDay">
+          {{ month.name }}
+        </div>
+      }
+    </div>
+
+    <div class="timeline-body">
+      @for (center of workCenters(); track center.docId) {
+        <div class="work-area-row">
+          <div class="grid-lines"></div>
+          
+          @for (order of workOrders(); track order.docId) {
+            @if (order.data.workCenterId === center.docId) {
+              <div class="work-order-block" [ngStyle]="calculatePosition(order)">
+                {{ order.data.name }}
+              </div>
+            }
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>
