@@ -39,21 +39,6 @@
       height: 50px;
       border-bottom: 1px solid #eee;
       width: max-content; // Ensures row extends to full width of timeline
-
-      .work-order-block {
-        position: absolute;
-        top: 5px;
-        height: 40px;
-        background: #3b82f6;
-        color: white;
-        border-radius: 4px;
-        padding: 5px;
-        font-size: 12px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        z-index: 1;
-      }
     }
   }
 }

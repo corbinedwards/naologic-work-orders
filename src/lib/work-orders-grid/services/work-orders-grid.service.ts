@@ -11,11 +11,7 @@ import {
   startOfWeek,
 } from 'date-fns';
 import { WorkOrderDocument } from '../../shared/work-order-document.interface';
-
-interface PositionStyle {
-  left: string;
-  width: string;
-}
+import { WorkOrderPositionStyle } from '../../shared/work-order-position-style.interface';
 
 @Injectable()
 export class WorkOrdersGridService {
@@ -53,7 +49,7 @@ export class WorkOrdersGridService {
     return headers;
   }
 
-  calculatePosition(order: WorkOrderDocument, timeScale: TimeScale): PositionStyle {
+  calculatePosition(order: WorkOrderDocument, timeScale: TimeScale): WorkOrderPositionStyle {
     const columnWidthInPixels: number = 113; // matching .month-column CSS class width
     const startingDate: Date = this.getStartDate(timeScale);
     const daysWithinColumn: number = this.getDaysInColumn(timeScale);
