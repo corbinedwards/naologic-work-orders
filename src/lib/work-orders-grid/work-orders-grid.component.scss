@@ -5,6 +5,7 @@ $column-width: 113px;
   grid-template-columns: $column-width 1fr;
   height: 500px;
   border: 1px solid #ccc;
+  font-size: 14px;
 
   .left-panel {
     background: #f4f4f4;
@@ -12,9 +13,18 @@ $column-width: 113px;
     z-index: 2;
     
     .header-cell, .work-center-row {
-      height: 50px;
-      padding: 10px;
       border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-cell {
+      height: 50px;
+    }
+
+    .work-center-row {
+      height: 48px;
     }
   }
 

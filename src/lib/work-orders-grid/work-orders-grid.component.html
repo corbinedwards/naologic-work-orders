@@ -1,8 +1,12 @@
 <div class="timeline-container">
   <div class="left-panel">
-    <div class="header-cell">Work Center</div>
+    <div class="header-cell">
+      <span>Work Center</span>
+    </div>
     @for (center of workCenters; track center.docId) {
-      <div class="work-center-row">{{ center.data.name }}</div>
+      <div class="work-center-row">
+        <span>{{ center.data.name }}</span>
+      </div>
     }
   </div>
 
