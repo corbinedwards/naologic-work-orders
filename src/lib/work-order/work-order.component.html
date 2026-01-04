@@ -2,5 +2,7 @@
   class="work-order-block"
   [ngStyle]="positionStyle()"
 >
-  {{ workOrder().data.name }}
+  <div class="work-order-name">{{ workOrder().data.name }}</div>
+  <div class="work-order-status">{{ workOrder().data.status | workOrderStatusPipe }}</div>
+  <div class="work-order-overflow">...</div>
 </div>

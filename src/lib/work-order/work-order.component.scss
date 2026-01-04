@@ -1,14 +1,39 @@
 .work-order-block {
   position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 38px;
   top: 5px;
-  height: 40px;
-  background: #3b82f6;
-  color: white;
-  border-radius: 4px;
-  padding: 5px;
-  font-size: 12px;
+  padding: 10px 8px 10px 8px;
+  font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   z-index: 1;
+  border-radius: 8px;
+  box-shadow: rgba(222, 224, 255, 1) 0 0 0 1px;
+  background-color: rgba(237, 238, 255, 1);
+}
+
+.work-order-name {
+  color: black;
+  flex-grow: 1;
+}
+
+.work-order-status {
+  border-radius: 5px;
+  background-color: rgba(214, 216, 255, 1);
+  color: rgba(62, 64, 219, 1);
+  padding: 2px 8px 2px 8px;
+}
+
+.work-order-overflow {
+  width: 24px;
+  height: 22px;
+  border-radius: 5px;
+  background-color: rgb(255, 255, 255);
+  color: rgb(14, 14, 14);
+  text-align: center;
+  vertical-align: middle;
 }
