@@ -2,7 +2,14 @@
     <div class="work-order-title">Work Orders</div>
     <div class="timescale-group">
         <div class="timescale-item timescale-label">Timescale</div>
-        <div class="timescale-item timescale-dropdown">Month</div>
+        <ng-select
+            [(ngModel)]="selectedTimeScale"
+            [items]="timeScaleItems"
+            clearable="false"
+            bindLabel="label"
+            bindValue="value"
+            class="timescale-item timescale-dropdown"
+        ></ng-select>
     </div>
-    <app-work-orders-grid />
+    <app-work-orders-grid [timeScale]="selectedTimeScale" />
 </main>
