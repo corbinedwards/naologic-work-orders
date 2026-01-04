@@ -14,10 +14,13 @@ main {
 .timescale-group {
   display: flex;
   margin-bottom: 28px;
+  height: 25px;
 
   .timescale-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 75px;
-    padding: 8px 4px 8px 4px;
     text-align: center;
     vertical-align: middle;
     font-size: 13px;
@@ -31,8 +34,35 @@ main {
     font-weight: 500;
   }
 
-  .timescale-dropdown {
-    border-radius: 0px 5px 5px 0px;
-    color: rgba(62, 64, 219, 1);
+  .ng-select.timescale-dropdown {
+    padding-bottom: 0px;
+
+    ::ng-deep {
+      .ng-select-container  {
+        min-height: 0px;
+        border-radius: 0;
+        color: rgba(62, 64, 219, 1);
+        border: none;
+        width: auto;
+      }
+
+      .ng-dropdown-panel {
+        top: calc(100% - 0.01em);
+        left: -83px;
+        width: 200px;
+      }
+
+      .ng-select-container:after {
+        border: 0;
+      }
+      
+      .ng-value-container {
+        border-top: 0;
+      }
+
+      .ng-option-selected {
+        background: inherit;
+      }
+    }
   }
 }
