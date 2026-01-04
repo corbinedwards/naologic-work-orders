@@ -9,7 +9,7 @@
   <div class="right-panel">
     <div class="timeline-header">
       @for (month of monthHeaders(); track month.name) {
-        <div class="month-column" [style.width.px]="month.days * pixelsPerDay">
+        <div class="month-column">
           {{ month.name }}
         </div>
       }

@@ -1,8 +1,9 @@
-import { Component, computed, signal } from "@angular/core";
+import { Component, computed, Input, signal } from "@angular/core";
 import { WorkCenterDocument } from "../shared/work-center-document.interface";
 import { WorkOrderDocument } from "../shared/work-order-document.interface";
 import { addMonths, startOfMonth, endOfMonth, differenceInDays, format } from 'date-fns';
 import { NgStyle } from "@angular/common";
+import { TimeScale } from "../shared/time-scale.enum";
 
 @Component({
     selector: "app-work-orders-grid",
@@ -14,6 +15,8 @@ import { NgStyle } from "@angular/common";
     ]
 })
 export class WorkOrdersGridComponent {
+  @Input({ required: true }) timeScale: TimeScale = TimeScale.Month;
+
   readonly workCenters: WorkCenterDocument[] = [
     { 
       docId: 'wc1',
@@ -56,8 +59,6 @@ export class WorkOrdersGridComponent {
     }
   ];
 
-  readonly pixelsPerDay = 30; // Adjust for zoom level
-
   // Generate the month headers
   monthHeaders = computed(() => {
     return Array.from({ length: 8 }).map((_, i) => {
@@ -70,15 +71,17 @@ export class WorkOrdersGridComponent {
   });
 
   calculatePosition(order: WorkOrderDocument) {
-    const startOffset = differenceInDays(order.data.startDate, this.startingDate);
-    const duration = differenceInDays(order.data.endDate, order.data.startDate);
+    const pixelsPerDay = Math.ceil(this.columnWidth / 30); // Assuming 30 days in a month for simplicity
+    const startOffset = differenceInDays(order.data.startDate, this.startingDate) * pixelsPerDay;
+    const duration = differenceInDays(order.data.endDate, order.data.startDate) * pixelsPerDay;
 
     return {
-      'left': `${startOffset * this.pixelsPerDay}px`,
-      'width': `${duration * this.pixelsPerDay}px`
+      'left': `${startOffset}px`,
+      'width': `${duration}px`
     };
   }
 
+  private readonly columnWidth = 113; // Adjust for zoom level
   private readonly startingDate: Date = addMonths(startOfMonth(new Date()), -1);
   
 }
