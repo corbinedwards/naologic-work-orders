@@ -1,23 +1,25 @@
-import { Component, computed, Input, signal } from "@angular/core";
+import { Component, computed, input, InputSignal, OnInit, Signal } from "@angular/core";
 import { WorkCenterDocument } from "../shared/work-center-document.interface";
 import { WorkOrderDocument } from "../shared/work-order-document.interface";
-import { addMonths, startOfMonth, endOfMonth, differenceInDays, format } from 'date-fns';
+import { addMonths, startOfMonth, differenceInDays } from 'date-fns';
 import { NgStyle } from "@angular/common";
 import { TimeScale } from "../shared/time-scale.enum";
+import { WorkOrdersGridService } from "./services/work-orders-grid.service";
 
 @Component({
     selector: "app-work-orders-grid",
     templateUrl: "./work-orders-grid.component.html",
     styleUrls: ["./work-orders-grid.component.scss"],
     standalone: true,
-    imports: [
-        NgStyle
-    ]
+    imports: [NgStyle],
+    providers: [WorkOrdersGridService]
 })
 export class WorkOrdersGridComponent {
-  @Input({ required: true }) timeScale: TimeScale = TimeScale.Month;
+  public timeScale: InputSignal<TimeScale> = input.required<TimeScale>();
 
-  readonly workCenters: WorkCenterDocument[] = [
+  public gridHeaders: Signal<string[]> = computed<string[]>(() => this.workOrdersGridService.getHeaders(this.timeScale()));
+
+  public readonly workCenters: WorkCenterDocument[] = [
     { 
       docId: 'wc1',
       docType: 'workCenter',
@@ -34,7 +36,7 @@ export class WorkOrdersGridComponent {
     }
   ];
 
-  readonly workOrders: WorkOrderDocument[] = [
+  public readonly workOrders: WorkOrderDocument[] = [
     { 
       docId: '1',
       docType: 'workOrder',
@@ -59,17 +61,6 @@ export class WorkOrdersGridComponent {
     }
   ];
 
-  // Generate the month headers
-  monthHeaders = computed(() => {
-    return Array.from({ length: 8 }).map((_, i) => {
-      const currentMonth: Date = addMonths(this.startingDate, i);
-      return {
-        name: format(currentMonth, 'MMMM yyyy'),
-        days: differenceInDays(endOfMonth(currentMonth), startOfMonth(currentMonth)) + 1
-      };
-    });
-  });
-
   calculatePosition(order: WorkOrderDocument) {
     const pixelsPerDay = Math.ceil(this.columnWidth / 30); // Assuming 30 days in a month for simplicity
     const startOffset = differenceInDays(order.data.startDate, this.startingDate) * pixelsPerDay;
@@ -84,4 +75,5 @@ export class WorkOrdersGridComponent {
   private readonly columnWidth = 113; // Adjust for zoom level
   private readonly startingDate: Date = addMonths(startOfMonth(new Date()), -1);
   
+  constructor(private readonly workOrdersGridService: WorkOrdersGridService) {}
 }

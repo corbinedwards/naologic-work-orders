@@ -8,9 +8,9 @@
 
   <div class="right-panel">
     <div class="timeline-header">
-      @for (month of monthHeaders(); track month.name) {
+      @for (month of gridHeaders(); track month) {
         <div class="month-column">
-          {{ month.name }}
+          {{ month }}
         </div>
       }
     </div>
