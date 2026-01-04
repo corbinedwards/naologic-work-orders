@@ -3,36 +3,36 @@ main {
 }
 
 .work-order-title {
-    color: rgba(3, 9, 41, 1);
-    font-family: 'Circular-Std';
-    font-size: 24px;
-    font-weight: 500;
-    font-style: medium;
-    margin-bottom: 26px;
+  color: rgba(3, 9, 41, 1);
+  font-family: 'Circular-Std';
+  font-size: 24px;
+  font-weight: 500;
+  font-style: medium;
+  margin-bottom: 26px;
 }
 
 .timescale-group {
-    display: flex;
-    margin-bottom: 28px;
+  display: flex;
+  margin-bottom: 28px;
 
-    .timescale-item {
-        width: 75px;
-        padding: 8px 4px 8px 4px;
-        text-align: center;
-        vertical-align: middle;
-        font-size: 13px;
-        box-shadow: 0 2px 5px 0px rgba(0, 0, 0, 0.2);
-    }
+  .timescale-item {
+    width: 75px;
+    padding: 8px 4px 8px 4px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 13px;
+    box-shadow: 0 2px 5px 0px rgba(0, 0, 0, 0.2);
+  }
 
-    .timescale-label {
-        border-radius: 5px 0px 0px 5px;
-        background-color: rgba(241, 243, 248, 0.75);
-        color: rgba(104, 113, 150, 1);
-        font-weight: 500;
-    }
+  .timescale-label {
+    border-radius: 5px 0px 0px 5px;
+    background-color: rgba(241, 243, 248, 0.75);
+    color: rgba(104, 113, 150, 1);
+    font-weight: 500;
+  }
 
-    .timescale-dropdown {
-        border-radius: 0px 5px 5px 0px;
-        color: rgba(62, 64, 219, 1);
-    }
+  .timescale-dropdown {
+    border-radius: 0px 5px 5px 0px;
+    color: rgba(62, 64, 219, 1);
+  }
 }
