@@ -16,10 +16,13 @@
     </div>
 
     <div class="timeline-body">
+      <div class="grid-line-background">
+        @for (month of gridHeaders(); track month) {
+          <div class="grid-line"></div>
+        }
+      </div>
       @for (center of workCenters; track center.docId) {
-        <div class="work-area-row">
-          <div class="grid-lines"></div>
-          
+        <div class="work-area-row">          
           @for (order of workOrders; track order.docId) {
             @if (order.data.workCenterId === center.docId) {
               <app-work-order 

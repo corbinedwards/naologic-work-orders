@@ -1,6 +1,8 @@
+$column-width: 113px;
+
 .timeline-container {
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: $column-width 1fr;
   height: 500px;
   border: 1px solid #ccc;
 
@@ -30,10 +32,26 @@
         border-right: 1px solid #ccc;
         text-align: center;
         line-height: 50px;
-        width: 113px;
+        width: $column-width;
       }
     }
 
+    .timeline-body {
+      height: 100%;
+    }
+
+    .grid-line-background {
+      position: absolute;
+      height: 100%;
+      display: flex;
+
+      .grid-line {
+        height: 100%;
+        width: $column-width;
+        border-right: 1px solid #ccc;
+      }
+    }
+    
     .work-area-row {
       position: relative;
       height: 50px;
