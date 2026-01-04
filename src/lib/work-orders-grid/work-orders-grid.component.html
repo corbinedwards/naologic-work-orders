@@ -22,7 +22,7 @@
           
           @for (order of workOrders; track order.docId) {
             @if (order.data.workCenterId === center.docId) {
-              <div class="work-order-block" [ngStyle]="calculatePosition(order)">
+              <div class="work-order-block" [ngStyle]="workOrdersGridService.calculatePosition(order)">
                 {{ order.data.name }}
               </div>
             }
