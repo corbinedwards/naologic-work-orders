@@ -1,8 +1,10 @@
+@let workOrderStatus = workOrder().data.status;
 <div
   class="work-order-block"
+  [class]="workOrderStatus"
   [ngStyle]="positionStyle()"
 >
   <div class="work-order-name">{{ workOrder().data.name }}</div>
-  <div class="work-order-status">{{ workOrder().data.status | workOrderStatusPipe }}</div>
+  <div class="work-order-status">{{ workOrderStatus | workOrderStatusPipe }}</div>
   <button class="work-order-overflow">...</button>
 </div>
