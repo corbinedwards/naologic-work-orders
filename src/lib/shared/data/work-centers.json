@@ -1,0 +1,502 @@
+[
+  {
+    "docId": "wc-84a1-7721",
+    "docType": "workCenter",
+    "data": { "name": "Milling Station 101" }
+  },
+  {
+    "docId": "wc-2d9f-4310",
+    "docType": "workCenter",
+    "data": { "name": "Assembly Line A-1" }
+  },
+  {
+    "docId": "wc-6e12-9904",
+    "docType": "workCenter",
+    "data": { "name": "CNC Machining Center 04" }
+  },
+  {
+    "docId": "wc-b5c8-1287",
+    "docType": "workCenter",
+    "data": { "name": "Quality Control Lab" }
+  },
+  {
+    "docId": "wc-9f32-5521",
+    "docType": "workCenter",
+    "data": { "name": "Welding Bay 12" }
+  },
+  {
+    "docId": "wc-1a4d-0082",
+    "docType": "workCenter",
+    "data": { "name": "Paint Booth Alpha" }
+  },
+  {
+    "docId": "wc-77bc-3419",
+    "docType": "workCenter",
+    "data": { "name": "Lathe Station 09" }
+  },
+  {
+    "docId": "wc-44e2-6671",
+    "docType": "workCenter",
+    "data": { "name": "Packaging Unit 02" }
+  },
+  {
+    "docId": "wc-d811-2034",
+    "docType": "workCenter",
+    "data": { "name": "Injection Molding 5" }
+  },
+  {
+    "docId": "wc-33fa-8812",
+    "docType": "workCenter",
+    "data": { "name": "Grinding Station B" }
+  },
+  {
+    "docId": "wc-992a-1109",
+    "docType": "workCenter",
+    "data": { "name": "Electronic Testing 1" }
+  },
+  {
+    "docId": "wc-bb78-4562",
+    "docType": "workCenter",
+    "data": { "name": "Metal Press 03" }
+  },
+  {
+    "docId": "wc-ef12-3398",
+    "docType": "workCenter",
+    "data": { "name": "Heat Treatment Oven" }
+  },
+  {
+    "docId": "wc-66cd-7712",
+    "docType": "workCenter",
+    "data": { "name": "Chemical Bath Station" }
+  },
+  {
+    "docId": "wc-2210-9943",
+    "docType": "workCenter",
+    "data": { "name": "Polishing Unit 14" }
+  },
+  {
+    "docId": "wc-5541-0012",
+    "docType": "workCenter",
+    "data": { "name": "Laser Cutter 01" }
+  },
+  {
+    "docId": "wc-009a-6611",
+    "docType": "workCenter",
+    "data": { "name": "Deburring Area" }
+  },
+  {
+    "docId": "wc-887e-2245",
+    "docType": "workCenter",
+    "data": { "name": "Component Sorting" }
+  },
+  {
+    "docId": "wc-cc32-1190",
+    "docType": "workCenter",
+    "data": { "name": "Final Inspection 02" }
+  },
+  {
+    "docId": "wc-ff56-8832",
+    "docType": "workCenter",
+    "data": { "name": "Robot Cell Delta" }
+  },
+  {
+    "docId": "wc-1123-0098",
+    "docType": "workCenter",
+    "data": { "name": "Stamping Unit 07" }
+  },
+  {
+    "docId": "wc-4456-7781",
+    "docType": "workCenter",
+    "data": { "name": "Manual Assembly 18" }
+  },
+  {
+    "docId": "wc-3312-6654",
+    "docType": "workCenter",
+    "data": { "name": "Warehouse Dispatch" }
+  },
+  {
+    "docId": "wc-7789-1123",
+    "docType": "workCenter",
+    "data": { "name": "Hydraulic Press 02" }
+  },
+  {
+    "docId": "wc-9901-4432",
+    "docType": "workCenter",
+    "data": { "name": "Drill Press Station" }
+  },
+  {
+    "docId": "wc-2234-8871",
+    "docType": "workCenter",
+    "data": { "name": "Finishing Line B" }
+  },
+  {
+    "docId": "wc-5567-0091",
+    "docType": "workCenter",
+    "data": { "name": "Soldering Bench 05" }
+  },
+  {
+    "docId": "wc-1144-6632",
+    "docType": "workCenter",
+    "data": { "name": "Raw Material Intake" }
+  },
+  {
+    "docId": "wc-8822-4411",
+    "docType": "workCenter",
+    "data": { "name": "Riveting Station 08" }
+  },
+  {
+    "docId": "wc-9933-2210",
+    "docType": "workCenter",
+    "data": { "name": "Sandblasting Unit" }
+  },
+  {
+    "docId": "wc-6655-7789",
+    "docType": "workCenter",
+    "data": { "name": "Milling Station 102" }
+  },
+  {
+    "docId": "wc-4499-0012",
+    "docType": "workCenter",
+    "data": { "name": "Assembly Line A-2" }
+  },
+  {
+    "docId": "wc-0011-3344",
+    "docType": "workCenter",
+    "data": { "name": "CNC Machining Center 05" }
+  },
+  {
+    "docId": "wc-7744-2299",
+    "docType": "workCenter",
+    "data": { "name": "Secondary Inspection" }
+  },
+  {
+    "docId": "wc-2288-5566",
+    "docType": "workCenter",
+    "data": { "name": "Welding Bay 13" }
+  },
+  {
+    "docId": "wc-1199-8877",
+    "docType": "workCenter",
+    "data": { "name": "Paint Booth Beta" }
+  },
+  {
+    "docId": "wc-3366-4422",
+    "docType": "workCenter",
+    "data": { "name": "Lathe Station 10" }
+  },
+  {
+    "docId": "wc-5522-1133",
+    "docType": "workCenter",
+    "data": { "name": "Packaging Unit 03" }
+  },
+  {
+    "docId": "wc-8811-6655",
+    "docType": "workCenter",
+    "data": { "name": "Injection Molding 6" }
+  },
+  {
+    "docId": "wc-9944-7711",
+    "docType": "workCenter",
+    "data": { "name": "Grinding Station C" }
+  },
+  {
+    "docId": "wc-0022-8844",
+    "docType": "workCenter",
+    "data": { "name": "Electronic Testing 2" }
+  },
+  {
+    "docId": "wc-7733-1122",
+    "docType": "workCenter",
+    "data": { "name": "Metal Press 04" }
+  },
+  {
+    "docId": "wc-6611-9988",
+    "docType": "workCenter",
+    "data": { "name": "Tempering Unit 01" }
+  },
+  {
+    "docId": "wc-5500-2211",
+    "docType": "workCenter",
+    "data": { "name": "Cooling Rack Area" }
+  },
+  {
+    "docId": "wc-1177-3366",
+    "docType": "workCenter",
+    "data": { "name": "Polishing Unit 15" }
+  },
+  {
+    "docId": "wc-4422-8899",
+    "docType": "workCenter",
+    "data": { "name": "Laser Cutter 02" }
+  },
+  {
+    "docId": "wc-3399-5500",
+    "docType": "workCenter",
+    "data": { "name": "Buffing Station" }
+  },
+  {
+    "docId": "wc-8855-1177",
+    "docType": "workCenter",
+    "data": { "name": "Batch Processing 01" }
+  },
+  {
+    "docId": "wc-9977-4422",
+    "docType": "workCenter",
+    "data": { "name": "Labeling Machine" }
+  },
+  {
+    "docId": "wc-0066-3399",
+    "docType": "workCenter",
+    "data": { "name": "Robot Cell Gamma" }
+  },
+  {
+    "docId": "wc-7711-8855",
+    "docType": "workCenter",
+    "data": { "name": "Stamping Unit 08" }
+  },
+  {
+    "docId": "wc-6644-9977",
+    "docType": "workCenter",
+    "data": { "name": "Manual Assembly 19" }
+  },
+  {
+    "docId": "wc-5533-0066",
+    "docType": "workCenter",
+    "data": { "name": "Shipping Prep" }
+  },
+  {
+    "docId": "wc-1100-7711",
+    "docType": "workCenter",
+    "data": { "name": "Hydraulic Press 03" }
+  },
+  {
+    "docId": "wc-4488-6644",
+    "docType": "workCenter",
+    "data": { "name": "Drill Station 02" }
+  },
+  {
+    "docId": "wc-3355-5533",
+    "docType": "workCenter",
+    "data": { "name": "Finishing Line C" }
+  },
+  {
+    "docId": "wc-8833-1100",
+    "docType": "workCenter",
+    "data": { "name": "Soldering Bench 06" }
+  },
+  {
+    "docId": "wc-9966-4488",
+    "docType": "workCenter",
+    "data": { "name": "Inventory Intake" }
+  },
+  {
+    "docId": "wc-0044-3355",
+    "docType": "workCenter",
+    "data": { "name": "Riveting Station 09" }
+  },
+  {
+    "docId": "wc-7700-8833",
+    "docType": "workCenter",
+    "data": { "name": "Coating Station" }
+  },
+  {
+    "docId": "wc-6688-9966",
+    "docType": "workCenter",
+    "data": { "name": "Milling Station 103" }
+  },
+  {
+    "docId": "wc-5577-0044",
+    "docType": "workCenter",
+    "data": { "name": "Assembly Line B-1" }
+  },
+  {
+    "docId": "wc-1155-7700",
+    "docType": "workCenter",
+    "data": { "name": "CNC Machining Center 06" }
+  },
+  {
+    "docId": "wc-4433-6688",
+    "docType": "workCenter",
+    "data": { "name": "Metrology Lab" }
+  },
+  {
+    "docId": "wc-3300-5577",
+    "docType": "workCenter",
+    "data": { "name": "Welding Bay 14" }
+  },
+  {
+    "docId": "wc-8899-1155",
+    "docType": "workCenter",
+    "data": { "name": "Paint Booth Gamma" }
+  },
+  {
+    "docId": "wc-9922-4433",
+    "docType": "workCenter",
+    "data": { "name": "Lathe Station 11" }
+  },
+  {
+    "docId": "wc-0077-3300",
+    "docType": "workCenter",
+    "data": { "name": "Packaging Unit 04" }
+  },
+  {
+    "docId": "wc-7755-8899",
+    "docType": "workCenter",
+    "data": { "name": "Injection Molding 7" }
+  },
+  {
+    "docId": "wc-6633-9922",
+    "docType": "workCenter",
+    "data": { "name": "Grinding Station D" }
+  },
+  {
+    "docId": "wc-5599-0077",
+    "docType": "workCenter",
+    "data": { "name": "Electronic Testing 3" }
+  },
+  {
+    "docId": "wc-1122-7755",
+    "docType": "workCenter",
+    "data": { "name": "Metal Press 05" }
+  },
+  {
+    "docId": "wc-4411-6633",
+    "docType": "workCenter",
+    "data": { "name": "Forging Unit 01" }
+  },
+  {
+    "docId": "wc-3388-5599",
+    "docType": "workCenter",
+    "data": { "name": "Cleaning Station" }
+  },
+  {
+    "docId": "wc-8866-1122",
+    "docType": "workCenter",
+    "data": { "name": "Polishing Unit 16" }
+  },
+  {
+    "docId": "wc-9955-4411",
+    "docType": "workCenter",
+    "data": { "name": "Laser Cutter 03" }
+  },
+  {
+    "docId": "wc-0033-3388",
+    "docType": "workCenter",
+    "data": { "name": "Etching Lab" }
+  },
+  {
+    "docId": "wc-7799-8866",
+    "docType": "workCenter",
+    "data": { "name": "Batch Processing 02" }
+  },
+  {
+    "docId": "wc-6622-9955",
+    "docType": "workCenter",
+    "data": { "name": "Shrink Wrap Unit" }
+  },
+  {
+    "docId": "wc-5588-0033",
+    "docType": "workCenter",
+    "data": { "name": "Robot Cell Epsilon" }
+  },
+  {
+    "docId": "wc-1111-7799",
+    "docType": "workCenter",
+    "data": { "name": "Stamping Unit 09" }
+  },
+  {
+    "docId": "wc-4444-6622",
+    "docType": "workCenter",
+    "data": { "name": "Manual Assembly 20" }
+  },
+  {
+    "docId": "wc-3333-5588",
+    "docType": "workCenter",
+    "data": { "name": "Outbound Loading" }
+  },
+  {
+    "docId": "wc-8888-1111",
+    "docType": "workCenter",
+    "data": { "name": "Hydraulic Press 04" }
+  },
+  {
+    "docId": "wc-9999-4444",
+    "docType": "workCenter",
+    "data": { "name": "Boring Machine 01" }
+  },
+  {
+    "docId": "wc-0000-3333",
+    "docType": "workCenter",
+    "data": { "name": "Finishing Line D" }
+  },
+  {
+    "docId": "wc-7777-8888",
+    "docType": "workCenter",
+    "data": { "name": "Soldering Bench 07" }
+  },
+  {
+    "docId": "wc-6666-9999",
+    "docType": "workCenter",
+    "data": { "name": "Supplies Storage" }
+  },
+  {
+    "docId": "wc-5555-0000",
+    "docType": "workCenter",
+    "data": { "name": "Riveting Station 10" }
+  },
+  {
+    "docId": "wc-1188-7777",
+    "docType": "workCenter",
+    "data": { "name": "Powder Coating" }
+  },
+  {
+    "docId": "wc-4477-6666",
+    "docType": "workCenter",
+    "data": { "name": "Milling Station 104" }
+  },
+  {
+    "docId": "wc-3344-5555",
+    "docType": "workCenter",
+    "data": { "name": "Assembly Line B-2" }
+  },
+  {
+    "docId": "wc-8877-1188",
+    "docType": "workCenter",
+    "data": { "name": "CNC Machining Center 07" }
+  },
+  {
+    "docId": "wc-9966-4477",
+    "docType": "workCenter",
+    "data": { "name": "Alignment Bench" }
+  },
+  {
+    "docId": "wc-0055-3344",
+    "docType": "workCenter",
+    "data": { "name": "Welding Bay 15" }
+  },
+  {
+    "docId": "wc-7722-8877",
+    "docType": "workCenter",
+    "data": { "name": "Drying Room" }
+  },
+  {
+    "docId": "wc-6699-9966",
+    "docType": "workCenter",
+    "data": { "name": "Lathe Station 12" }
+  },
+  {
+    "docId": "wc-5511-0055",
+    "docType": "workCenter",
+    "data": { "name": "Packaging Unit 05" }
+  },
+  {
+    "docId": "wc-1166-7722",
+    "docType": "workCenter",
+    "data": { "name": "Injection Molding 8" }
+  },
+  {
+    "docId": "wc-4400-6699",
+    "docType": "workCenter",
+    "data": { "name": "Grinding Station E" }
+  }
+]

@@ -3,7 +3,7 @@
     <div class="header-cell">
       <span>Work Center</span>
     </div>
-    @for (center of workCenters; track center.docId) {
+    @for (center of workCenters(); track center.docId) {
       <div class="work-center-row">
         <span>{{ center.data.name }}</span>
       </div>
@@ -25,9 +25,9 @@
           <div class="grid-line"></div>
         }
       </div>
-      @for (center of workCenters; track center.docId) {
+      @for (center of workCenters(); track center.docId) {
         <div class="work-area-row">          
-          @for (order of workOrders; track order.docId) {
+          @for (order of workOrders(); track order.docId) {
             @if (order.data.workCenterId === center.docId) {
               <app-work-order 
                 [workOrder]="order" 

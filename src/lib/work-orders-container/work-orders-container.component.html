@@ -15,5 +15,9 @@
       ></ng-select>
     </div>
   </div>
-  <app-work-orders-grid [timeScale]="selectedTimeScale" />
+  <app-work-orders-grid 
+    [workCenters]="workCenters"
+    [workOrders]="workOrders"
+    [timeScale]="selectedTimeScale" 
+  />
 </main>

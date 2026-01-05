@@ -3,6 +3,10 @@ import { WorkOrdersGridComponent } from '../work-orders-grid/work-orders-grid.co
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { FormsModule } from '@angular/forms';
 import { TimeScale } from '../shared/time-scale.enum';
+import { WorkOrderDocument } from '../shared/work-order-document.interface';
+import { WorkCenterDocument } from '../shared/work-center-document.interface';
+import * as WorkOrders from '../shared/data/work-orders.json';
+import * as WorkCenters from '../shared/data/work-centers.json';
 
 interface TimeScaleOption {
   label: string;
@@ -23,4 +27,6 @@ export class WorkOrdersContainerComponent {
     { label: 'Week', value: TimeScale.Week },
     { label: 'Month', value: TimeScale.Month },
   ];
+  workCenters: WorkCenterDocument[] = JSON.parse(JSON.stringify((WorkCenters as any).default));
+  workOrders: WorkOrderDocument[] = JSON.parse(JSON.stringify((WorkOrders as any).default));
 }
