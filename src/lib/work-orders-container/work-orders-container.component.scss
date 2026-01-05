@@ -15,6 +15,9 @@ main {
   display: flex;
   margin-bottom: 28px;
   height: 25px;
+  box-shadow: 0 2px 5px 0px rgba(0, 0, 0, 0.2);
+  width: 150px;
+  border-radius: 5px 0px 0px 5px;
 
   .timescale-item {
     display: flex;
@@ -24,11 +27,9 @@ main {
     text-align: center;
     vertical-align: middle;
     font-size: 13px;
-    box-shadow: 0 2px 5px 0px rgba(0, 0, 0, 0.2);
   }
 
   .timescale-label {
-    border-radius: 5px 0px 0px 5px;
     background-color: rgba(241, 243, 248, 0.75);
     color: rgba(104, 113, 150, 1);
     font-weight: 500;
