@@ -8,7 +8,8 @@ import { WorkOrderStatusPipe } from "./pipes/work-order-status.pipe";
   selector: "app-work-order",
   templateUrl: "./work-order.component.html",
   styleUrls: ["./work-order.component.scss"],
-  imports: [NgStyle, WorkOrderStatusPipe]
+  imports: [NgStyle, WorkOrderStatusPipe],
+  standalone: true
 })
 export class WorkOrderComponent {
   workOrder: InputSignal<WorkOrderDocument> = input.required<WorkOrderDocument>();
