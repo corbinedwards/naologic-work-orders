@@ -10,4 +10,5 @@ export interface WorkOrderDocument {
   };
 }
 
+// @upgrade: Probably would make this an enum in the future instead of relying on string literals
 export type WorkOrderStatus = 'open' | 'in-progress' | 'complete' | 'blocked';

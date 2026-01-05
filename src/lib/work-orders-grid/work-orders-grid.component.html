@@ -12,20 +12,22 @@
 
   <div class="right-panel">
     <div class="timeline-header">
-      @for (month of gridHeaders(); track month) {
+      <!-- @upgrade: Dynamically add more headers and grid lines as needed -->
+      @for (header of gridHeaders(); track header) {
         <div class="month-column">
-          {{ month }}
+          {{ header }}
         </div>
       }
     </div>
 
     <div class="timeline-body">
       <div class="grid-line-background">
-        @for (month of gridHeaders(); track month) {
+        @for (header of gridHeaders(); track header) {
           <div class="grid-line"></div>
         }
       </div>
       @for (center of workCenters(); track center.docId) {
+        <!-- @upgrade: Add darker background on hover + a small div to show a range to create a new WO -->
         <div class="work-area-row">          
           @for (order of workOrders(); track order.docId) {
             @if (order.data.workCenterId === center.docId) {

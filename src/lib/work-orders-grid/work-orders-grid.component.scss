@@ -1,3 +1,10 @@
+/**
+* @upgrade: Tweak CSS and template code to accomodate the following:
+* 1. Make left panel fixed when scrolling horizontally
+* 2. Make header row fixed when scrolling vertically
+* 3. Have horizontal scroll only in the right panel
+*/
+
 $column-width: 113px;
 $header-height: 32px;
 $header-color: rgba(104, 113, 150, 1);

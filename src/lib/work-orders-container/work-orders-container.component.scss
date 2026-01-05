@@ -38,6 +38,7 @@ main {
   .ng-select.timescale-dropdown {
     padding-bottom: 0px;
 
+    // @upgrade: find a way to use the native ng-select styling and API without fighting the CSS so much
     ::ng-deep {
       .ng-select-container  {
         min-height: 0px;

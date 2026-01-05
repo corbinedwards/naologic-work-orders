@@ -53,7 +53,7 @@ export class WorkOrdersGridService {
     const columnWidthInPixels: number = 113; // matching .month-column CSS class width
     const startingDate: Date = this.getStartDate(timeScale);
     const daysWithinColumn: number = this.getDaysInColumn(timeScale);
-    const pixelsPerDay: number = Math.ceil(columnWidthInPixels / daysWithinColumn); // @@upgrade: TimeScale could potentially use daysWithinColumn vals instead of strings
+    const pixelsPerDay: number = Math.ceil(columnWidthInPixels / daysWithinColumn); // @upgrade: TimeScale could potentially use daysWithinColumn vals instead of strings
     const startOffset: number = differenceInDays(order.data.startDate, startingDate) * pixelsPerDay;
     const duration: number = differenceInDays(order.data.endDate, order.data.startDate) * pixelsPerDay;
 
