@@ -1,59 +1,76 @@
-# NaologicWorkOrders
+# Naologic Work Orders
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+## Overview
 
-## Development server
+Naologic Work Orders is an Angular application designed to manage and track work orders. This app was developed as part of a Front-End position screening project for Naologic Inc. 
 
-To start a local development server, run:
+As per the instructions, roughly 8 hours of development time was spent on this application. See `FE-technical-test.md` for the full project requirements.
 
-```bash
-ng serve
+![Preview of the Work Orders App](./__screenshots__/preview.png)
+
+Features:
+- **Work Order Timeline** - View work orders as their start and end date inside a timeline grid, grouped by their work center.
+- **Time Scale Views** - Adjust the "zoom" level of the timeline grid by Year, Month, or Day.
+- **Colored Work Orders by Status** - Work orders are color-coordinated based on their status for quick and easy reading.
+- ❌ **Create New Work Order (In Development)** - Create a new work order by selecting a blank area in the timeline grid.
+- ❌ **Edit Work Orders (In Development)** - Select a work order from the grid and edit existing its existing details.
+
+## Dependencies
+- `ng-select` - for the time scale view dropdown (as per the requirements).
+- `date-fns` - to easily handle date calculations.
+
+## Running the Application
+1. From your favorite terminal, clone this repository into your desired directory:
 ```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+git clone https://github.com/corbinedwards/naologic-work-orders.git
 ```
+2. Run `npm i` from the working directory to install all dependencies.
+3. Run `npm run start` to build and serve the application.
+4. Visit `localhost:4200` in your browser to view the application.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Development Diary
 
-```bash
-ng generate --help
-```
+### Initial Planning
+After reading the requirements, I created a rough diagram in `draw.io` of what I thought the component tree structure would look like. I also wrote out my raw thoughts on how to I could tackle everything.
 
-## Building
+![Diagram and notes from initial planning.](./__screenshots__/rough-diagram.PNG)
 
-To build the project run:
+### Prompting Gemini for a Base App
+Since I've never made a timeline grid before and I was under time constraints, I decided to prompt Gemini on how I could go about this problem. See the first section in `gemini-prompts.md`.
 
-```bash
-ng build
-```
+I liked what it gave me for the most part, so I copied all of the code from the response and implemented the grid.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+One downside to having AI create the initial app like this is that I don't 100% understand all of the styling decisions it made, since I didn't figure them out myself. I'm sort of trusting that all of the CSS properties are there for a reason.
 
-## Running unit tests
+### Time Scale View Logic
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+I proceeded to move a lot of the code around into separate components and services, following what I had planned in the diagram. 
 
-```bash
-ng test
-```
+I then expanded the timescale logic to include Days and Weeks on my own. The base calculations Gemini gave me that determine the position and width of the Work Order on the grid are still there. I would also later change the styling a bit, but a lot of CSS classes that Gemini gave me are still in tact.
 
-## Running end-to-end tests
+### The ng-select Problem
 
-For end-to-end (e2e) testing, run:
+I started styling things after I implemented the timescale logic. I was having a lot of trouble getting the `ng-select` dropdown to match the Sketch mocks. 
 
-```bash
-ng e2e
-```
+`ng-select` has some default themes to choose from, but there were quite a few things I had to override using `::ng-deep` in the SCSS file. I still thought this might be easier than styling from scratch but maybe it wasn't. Definitely feel like I spent too much time on this.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Other Styling Problems
 
-## Additional Resources
+I also spent a lot of time trying to get the grid to match the mocks. 
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+One problem I had was getting the left-hand panel of Work Centers to be wider, but when I did that, it covered over some of the right panel. The more I made tweaks, the more I thought that the structure of the grid that Gemini gave me might not be flexible enough. I would probably re-write the grid template in the future.
+
+### Wrapping Up + Final Thoughts
+
+The last few things I did was have the work order items' colors change based on their work status and generate some more data to feed the grid. 
+
+I didn't get to implement the create and edit features. Even though I didn't meet all of the requirements in the allotted time, I still had fun!
+
+Things I learned:
+- Re-discovering CSS position properties. It's been a long time since I've had to use `absolute` positioning since most production-grade UI primarily uses flex-box (in my experience).
+- The `date-fns` library is a nice little utility for performing date calculations, and it has no dependencies.
+- Coming from the RxJs world, Signals are very easy to implement for simple data changes like this. No need for `ngOnChanges` or `ngOnInit`!
+
+Things I can work on:
+- **CSS** - this project has taught me that I'm so rusty with raw CSS now. I've been so used to using a design system or CSS libraries to handle layout for me. Making a timeline grid i.e. a non-typical UI element was an interesting experience in styling.
+- **Dev Speed** - for a project/test like this under time constraints, I find myself cleaning and organizing code as if I'm working on an enterprise app. This can be a double-edged sword since I feel like my code is very readable, but I didn't meet as much of the criteria as I wanted. There's maybe some improvement I can make here.
