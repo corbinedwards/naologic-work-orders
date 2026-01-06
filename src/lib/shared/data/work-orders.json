@@ -7,17 +7,17 @@
       "workCenterId": "wc-84a1-7721",
       "status": "in-progress",
       "startDate": "2026-01-12",
-      "endDate": "2026-01-15"
+      "endDate": "2026-01-31"
     }
   },
   {
     "docId": "wo-2026-002",
     "docType": "workOrder",
     "data": {
-      "name": "Hydraulic Fluid Replacement",
+      "name": "Some Work",
       "workCenterId": "wc-2d9f-4310",
       "status": "open",
-      "startDate": "2026-02-05",
+      "startDate": "2026-02-15",
       "endDate": "2026-03-08"
     }
   },
@@ -28,8 +28,8 @@
       "name": "Hydraulic Fluid Replacement",
       "workCenterId": "wc-2d9f-4310",
       "status": "open",
-      "startDate": "2026-04-05",
-      "endDate": "2026-05-08"
+      "startDate": "2026-01-05",
+      "endDate": "2026-02-08"
     }
   },
   {
@@ -39,8 +39,8 @@
       "name": "Safety Sensor Recalibration",
       "workCenterId": "wc-6e12-9904",
       "status": "complete",
-      "startDate": "2026-03-10",
-      "endDate": "2026-04-10"
+      "startDate": "2026-01-10",
+      "endDate": "2026-02-10"
     }
   },
   {
@@ -50,8 +50,8 @@
       "name": "Emergency Stop Inspection",
       "workCenterId": "wc-b5c8-1287",
       "status": "blocked",
-      "startDate": "2026-01-20",
-      "endDate": "2026-02-25"
+      "startDate": "2025-12-28",
+      "endDate": "2026-02-28"
     }
   },
   {
@@ -62,7 +62,7 @@
       "workCenterId": "wc-9f32-5521",
       "status": "in-progress",
       "startDate": "2026-04-15",
-      "endDate": "2026-05-18"
+      "endDate": "2026-05-30"
     }
   },
   {
@@ -73,7 +73,7 @@
       "workCenterId": "wc-1a4d-0082",
       "status": "open",
       "startDate": "2026-05-02",
-      "endDate": "2026-06-03"
+      "endDate": "2026-06-20"
     }
   },
   {
@@ -84,7 +84,7 @@
       "workCenterId": "wc-77bc-3419",
       "status": "complete",
       "startDate": "2026-02-14",
-      "endDate": "2026-03-16"
+      "endDate": "2026-03-25"
     }
   },
   {
@@ -95,7 +95,7 @@
       "workCenterId": "wc-44e2-6671",
       "status": "blocked",
       "startDate": "2026-06-20",
-      "endDate": "2026-07-02"
+      "endDate": "2026-07-15"
     }
   }
 ]
