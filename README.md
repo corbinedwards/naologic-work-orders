@@ -6,7 +6,7 @@ Naologic Work Orders is an Angular application designed to manage and track work
 
 As per the instructions, roughly 8 hours of development time was spent on this application. See `FE-technical-test.md` for the full project requirements.
 
-![Preview of the Work Orders App](./__screenshots__/preview.png)
+![Preview of the Work Orders App](./public/screenshots/preview.png)
 
 Features:
 - **Work Order Timeline** - View work orders as their start and end date inside a timeline grid, grouped by their work center.
@@ -33,7 +33,7 @@ git clone https://github.com/corbinedwards/naologic-work-orders.git
 ### Initial Planning
 After reading the requirements, I created a rough diagram in `draw.io` of what I thought the component tree structure would look like. I also wrote out my raw thoughts on how to I could tackle everything.
 
-![Diagram and notes from initial planning.](./__screenshots__/rough-diagram.PNG)
+![Diagram and notes from initial planning.](./public/screenshots/rough-diagram.PNG)
 
 ### Prompting Gemini for a Base App
 Since I've never made a timeline grid before and I was under time constraints, I decided to prompt Gemini on how I could go about this problem. See the first section in `gemini-prompts.md`.
