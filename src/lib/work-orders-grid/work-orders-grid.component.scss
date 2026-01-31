@@ -11,73 +11,21 @@ $header-color: rgba(104, 113, 150, 1);
 $border-color: rgba(230, 235, 240, 1);
 
 .timeline-container {
-  display: grid;
-  grid-template-columns: $column-width 1fr;
+  display: inline-flex;
   height: 500px;
-  overflow-y: auto;
-  overflow-x: auto;
+  width: inherit;
   border: 1px solid $border-color;
   font-size: 14px;
 
   .left-panel {
-    border-right: 1px solid $border-color;
-    z-index: 2;
-    
-    .header-cell, .work-center-row {
-      border-bottom: 1px solid #eee;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .header-cell {
-      height: $header-height;
-      color: $header-color;
-    }
-
-    .work-center-row {
-      height: 48px;
-    }
+    background-color: white;
+    width: 380px;
   }
 
   .right-panel {
-    position: relative;
+    width: 5000px;
+    background-color: grey;
+    overflow-x: scroll;
 
-    .timeline-header {
-      display: flex;
-      height: $header-height;
-      color: $header-color;
-      border-bottom: 1px solid $border-color;
-      
-      .month-column {
-        flex-shrink: 0;
-        text-align: center;
-        line-height: $header-height;
-        width: $column-width;
-      }
-    }
-
-    .timeline-body {
-      height: 100%;
-    }
-
-    .grid-line-background {
-      position: absolute;
-      height: 100%;
-      display: flex;
-
-      .grid-line {
-        height: 100%;
-        width: $column-width;
-        border-right: 1px solid $border-color;
-      }
-    }
-    
-    .work-area-row {
-      position: relative;
-      height: 50px;
-      border-bottom: 1px solid #eee;
-      width: max-content; // Ensures row extends to full width of timeline
-    }
   }
 }

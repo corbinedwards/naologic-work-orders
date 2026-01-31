@@ -1,34 +1,34 @@
 <div class="timeline-container">
   <div class="left-panel">
-    <div class="header-cell">
+    <div class="">
       <span>Work Center</span>
     </div>
     @for (center of workCenters(); track center.docId) {
-      <div class="work-center-row">
+      <div class="">
         <span>{{ center.data.name }}</span>
       </div>
     }
   </div>
 
   <div class="right-panel">
-    <div class="timeline-header">
+    <div class="">
       <!-- @upgrade: Dynamically add more headers and grid lines as needed -->
       @for (header of gridHeaders(); track header) {
-        <div class="month-column">
+        <div class="">
           {{ header }}
         </div>
       }
     </div>
 
-    <div class="timeline-body">
-      <div class="grid-line-background">
+    <div class="">
+      <div class="">
         @for (header of gridHeaders(); track header) {
-          <div class="grid-line"></div>
+          <div class=""></div>
         }
       </div>
       @for (center of workCenters(); track center.docId) {
         <!-- @upgrade: Add darker background on hover + a small div to show a range to create a new WO -->
-        <div class="work-area-row">          
+        <div class="">          
           @for (order of workOrders(); track order.docId) {
             @if (order.data.workCenterId === center.docId) {
               <app-work-order 
