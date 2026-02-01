@@ -22,21 +22,25 @@
       </div>
 
       <div class="grid-body">
-        @for (header of gridHeaders(); track header) {
-          <div class="grid-col"></div>
-        }
-        @for (center of workCenters(); track center.docId) {
-          <!-- @upgrade: Add darker background on hover + a small div to show a range to create a new WO -->
-          <div class="test">
-            @for (order of workOrders(); track order.docId) {
-              @if (order.data.workCenterId === center.docId) {
-                <app-work-order
-                  [workOrder]="order"
-                  [positionStyle]="order | workOrderPositionPipe:timeScale()" />
+        <div class="grid-body-layer grid-lines">
+          @for (header of gridHeaders(); track header) {
+            <div class="grid-col"></div>
+          }
+        </div>
+        <div class="grid-body-layer grid-rows">
+          @for (center of workCenters(); track center.docId) {
+            <!-- @upgrade: Add darker background on hover + a small div to show a range to create a new WO -->
+            <div class="grid-row">
+              @for (order of workOrders(); track order.docId) {
+                @if (order.data.workCenterId === center.docId) {
+                  <app-work-order
+                    [workOrder]="order"
+                    [positionStyle]="order | workOrderPositionPipe:timeScale()" />
+                }
               }
-            }
-          </div>
-        }
+            </div>
+          }
+        </div>
       </div>
     </div>
   </div>

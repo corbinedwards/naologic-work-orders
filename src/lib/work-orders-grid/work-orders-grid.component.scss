@@ -43,7 +43,6 @@ $border-color: rgba(230, 235, 240, 1);
   }
 
   .right-panel {
-    min-width: 0;
     overflow-x: auto;
 
     .grid-content {
@@ -65,13 +64,35 @@ $border-color: rgba(230, 235, 240, 1);
       }
 
       .grid-body {
+        height: 100%;
         display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: $column-width;
-        flex-grow: 1;
 
-        .grid-col {
-          border-right: 1px solid $border-color;
+        .grid-body-layer {
+          grid-column: 1;
+          grid-row: 1;
+        }
+
+        .grid-lines {
+          display: grid;
+          grid-auto-columns: $column-width;
+          grid-auto-flow: column;
+          height: 100%;
+          z-index: -1;
+
+          .grid-col {
+            border-right: 1px solid $border-color;
+          }
+        }
+
+        .grid-rows {
+          display: grid;
+          grid-auto-flow: row;
+          grid-auto-rows: $work-center-height;
+          z-index: 1;
+
+          .grid-row {
+            position: relative;
+          }
         }
       }
     }
