@@ -1,43 +1,43 @@
 <div class="timeline-container">
   <div class="left-panel">
-    <div class="">
+    <div class="work-center-header">
       <span>Work Center</span>
     </div>
     @for (center of workCenters(); track center.docId) {
-      <div class="">
+      <div class="work-centers">
         <span>{{ center.data.name }}</span>
       </div>
     }
   </div>
 
   <div class="right-panel">
-    <div class="">
-      <!-- @upgrade: Dynamically add more headers and grid lines as needed -->
-      @for (header of gridHeaders(); track header) {
-        <div class="">
-          {{ header }}
-        </div>
-      }
-    </div>
-
-    <div class="">
-      <div class="">
+    <div class="grid-content">
+      <div class="grid-headers">
+        <!-- @upgrade: Dynamically add more headers and grid lines as needed -->
         @for (header of gridHeaders(); track header) {
-          <div class=""></div>
+          <div class="header">
+            {{ header }}
+          </div>
         }
       </div>
-      @for (center of workCenters(); track center.docId) {
-        <!-- @upgrade: Add darker background on hover + a small div to show a range to create a new WO -->
-        <div class="">          
-          @for (order of workOrders(); track order.docId) {
-            @if (order.data.workCenterId === center.docId) {
-              <app-work-order 
-                [workOrder]="order" 
-                [positionStyle]="order | workOrderPositionPipe:timeScale()" />
+
+      <div class="grid-body">
+        @for (header of gridHeaders(); track header) {
+          <div class="grid-col"></div>
+        }
+        @for (center of workCenters(); track center.docId) {
+          <!-- @upgrade: Add darker background on hover + a small div to show a range to create a new WO -->
+          <div class="test">
+            @for (order of workOrders(); track order.docId) {
+              @if (order.data.workCenterId === center.docId) {
+                <app-work-order
+                  [workOrder]="order"
+                  [positionStyle]="order | workOrderPositionPipe:timeScale()" />
+              }
             }
-          }
-        </div>
-      }
+          </div>
+        }
+      </div>
     </div>
   </div>
 </div>
