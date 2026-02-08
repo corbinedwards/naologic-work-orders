@@ -10,10 +10,17 @@
     }
   </div>
 
-  <div class="right-panel">
+  <div class="right-panel"
+    infiniteScroll
+    [infiniteScrollDistance]="2"
+    [alwaysCallback]="true"
+    [horizontal]="true"
+    [scrollWindow]="false"
+    (scrolled)="onScrollRight()"
+    (scrolledUp)="onScrollLeft()"
+  >
     <div class="grid-content">
       <div class="grid-headers">
-        <!-- @upgrade: Dynamically add more headers and grid lines as needed -->
         @for (header of gridHeaders(); track header) {
           <div class="header">
             {{ header }}

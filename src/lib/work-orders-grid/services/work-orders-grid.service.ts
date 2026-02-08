@@ -15,12 +15,12 @@ import { WorkOrderPositionStyle } from '../../shared/work-order-position-style.i
 
 @Injectable()
 export class WorkOrdersGridService {
-  getHeaders(timeScale: TimeScale): string[] {
-    const headers: string[] = [];
+  getHeaders(timeScale: TimeScale, currentHeaders?: string[]): string[] {
+    const headers: string[] = currentHeaders && currentHeaders.length > 0 ? currentHeaders : [];
     const DAY_RANGE: number = 30;
     const WEEK_RANGE: number = 8;
     const MONTH_RANGE: number = 8;
-    const startingDate: Date = this.getStartDate(timeScale);
+    let startingDate: Date = this.getStartDate(timeScale);
 
     switch (timeScale) {
       case TimeScale.Day:
@@ -47,6 +47,14 @@ export class WorkOrdersGridService {
     }
 
     return headers;
+  }
+
+  getHeadersRight(): string[] {
+    return [];
+  }
+
+  getHeadersLeft(): string[] {
+    return [];
   }
 
   calculatePosition(order: WorkOrderDocument, timeScale: TimeScale): WorkOrderPositionStyle {
