@@ -15,22 +15,31 @@ import { WorkOrderPositionStyle } from '../../shared/work-order-position-style.i
 
 @Injectable()
 export class WorkOrdersGridService {
-  getHeaders(timeScale: TimeScale, currentHeaders?: string[]): string[] {
-    const headers: string[] = currentHeaders && currentHeaders.length > 0 ? currentHeaders : [];
-    const DAY_RANGE: number = 30;
-    const WEEK_RANGE: number = 8;
-    const MONTH_RANGE: number = 8;
-    let startingDate: Date = this.getStartDate(timeScale);
+  private readonly DAYS_PER_PAGE: number = 14;
+  private readonly WEEKS_PER_PAGE: number = 2;
+  private readonly MONTHS_PER_PAGE: number = 6;
+
+  getHeaders(timeScale: TimeScale, totalPages: number, startingDate: Date): string[] {
+    const headers: string[] = [];
+    // Days
+    const startingDays: number = 30;
+    const dayRange: number = startingDays + (totalPages * this.DAYS_PER_PAGE);
+    // Weeks
+    const startingWeeks: number = 8;
+    const weekRange: number = startingWeeks + (totalPages * this.WEEKS_PER_PAGE);
+    // Months
+    const startingMonths: number = 8;
+    const monthRange: number = startingMonths + (totalPages * this.MONTHS_PER_PAGE);
 
     switch (timeScale) {
       case TimeScale.Day:
-        for (let i = 0; i < DAY_RANGE; i++) {
+        for (let i = 0; i < dayRange; i++) {
           const currentDay: Date = addDays(startingDate, i);
           headers.push(format(currentDay, 'MMM dd'));
         }
         break;
       case TimeScale.Week:
-        for (let i = 0; i < WEEK_RANGE; i++) {
+        for (let i = 0; i < weekRange; i++) {
           const currentWeekStart: Date = addWeeks(startingDate, i);
           const currentWeekEnd: Date = endOfWeek(currentWeekStart);
           headers.push(
@@ -39,7 +48,7 @@ export class WorkOrdersGridService {
         }
         break;
       case TimeScale.Month:
-        for (let i = 0; i < MONTH_RANGE; i++) {
+        for (let i = 0; i < monthRange; i++) {
           const currentMonth: Date = addMonths(startingDate, i);
           headers.push(format(currentMonth, 'MMMM yyyy'));
         }
@@ -49,17 +58,8 @@ export class WorkOrdersGridService {
     return headers;
   }
 
-  getHeadersRight(): string[] {
-    return [];
-  }
-
-  getHeadersLeft(): string[] {
-    return [];
-  }
-
-  calculatePosition(order: WorkOrderDocument, timeScale: TimeScale): WorkOrderPositionStyle {
+  calculatePosition(order: WorkOrderDocument, timeScale: TimeScale, startingDate: Date): WorkOrderPositionStyle {
     const columnWidthInPixels: number = 113; // matching .month-column CSS class width
-    const startingDate: Date = this.getStartDate(timeScale);
     const daysWithinColumn: number = this.getDaysInColumn(timeScale);
     const pixelsPerDay: number = Math.ceil(columnWidthInPixels / daysWithinColumn); // @upgrade: TimeScale could potentially use daysWithinColumn vals instead of strings
     const startOffset: number = differenceInDays(order.data.startDate, startingDate) * pixelsPerDay;
@@ -71,14 +71,15 @@ export class WorkOrdersGridService {
     };
   }
 
-  private getStartDate(timeScale: TimeScale): Date {
+  getStartDate(timeScale: TimeScale, leftPages: number): Date {
+    // TODO: couple "page-per" values between this and getHeaders() better
     switch (timeScale) {
       case TimeScale.Day:
-        return addDays(new Date(), -14);
+        return addDays(new Date(), -14 - (leftPages * this.DAYS_PER_PAGE));
       case TimeScale.Week:
-        return addWeeks(startOfWeek(new Date()), -2);
+        return addWeeks(startOfWeek(new Date()), -2 - (leftPages * this.WEEKS_PER_PAGE));
       case TimeScale.Month:
-        return addMonths(startOfMonth(new Date()), -1);
+        return addMonths(startOfMonth(new Date()), -1 - (leftPages * this.MONTHS_PER_PAGE));
       default:
         return new Date();
     }
