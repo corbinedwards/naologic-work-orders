@@ -1,4 +1,12 @@
-import { Component, computed, input, InputSignal, signal, Signal, WritableSignal } from '@angular/core';
+import {
+  Component,
+  computed,
+  input,
+  InputSignal,
+  signal,
+  Signal,
+  WritableSignal
+} from '@angular/core';
 import { WorkCenterDocument } from '../shared/work-center-document.interface';
 import { WorkOrderDocument } from '../shared/work-order-document.interface';
 import { TimeScale } from '../shared/time-scale.enum';
@@ -27,27 +35,23 @@ export class WorkOrdersGridComponent {
   public gridHeaders: Signal<string[]> = computed<string[]>(() =>
     this.workOrdersGridService.getHeaders(
       this.timeScale(),
-      this.leftPages() + this.rightPages(),
-      this.startDate()
+      this.leftPages(),
+      this.rightPages()
     )
   );
 
-  public startDate: Signal<Date> = computed<Date>(() =>
-    this.workOrdersGridService.getStartDate(this.timeScale(), this.leftPages())
-  );
+  //TODO: reset to 0 when timeScale changes
+  public readonly leftPages: WritableSignal<number> = signal<number>(0);
 
-  private readonly leftPages: WritableSignal<number> = signal<number>(0);
   private readonly rightPages: WritableSignal<number> = signal<number>(0);
 
   constructor(private readonly workOrdersGridService: WorkOrdersGridService) { }
 
   public onScrollRight(): void {
-    console.log('scroll right');
     this.rightPages.update((currentPages: number) => currentPages + 1);
   }
 
   public onScrollLeft(): void {
-    console.log('scroll left');
     this.leftPages.update((currentPages: number) => currentPages + 1);
   }
 }

@@ -10,7 +10,7 @@ import { WorkOrderPositionStyle } from '../../shared/work-order-position-style.i
 export class WorkOrderPositionPipe implements PipeTransform {
   constructor(private readonly workOrdersGridService: WorkOrdersGridService) { }
 
-  transform(value: WorkOrderDocument, timeScale: TimeScale, startDate: Date): WorkOrderPositionStyle {
-    return this.workOrdersGridService.calculatePosition(value, timeScale, startDate);
+  transform(value: WorkOrderDocument, timeScale: TimeScale, leftPages: number): WorkOrderPositionStyle {
+    return this.workOrdersGridService.calculatePosition(value, timeScale, leftPages);
   }
 }

@@ -42,7 +42,7 @@
                 @if (order.data.workCenterId === center.docId) {
                   <app-work-order
                     [workOrder]="order"
-                    [positionStyle]="order | workOrderPositionPipe:timeScale():startDate()" />
+                    [positionStyle]="order | workOrderPositionPipe:timeScale():leftPages()" />
                 }
               }
             </div>
